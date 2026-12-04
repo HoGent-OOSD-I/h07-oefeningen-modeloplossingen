@@ -26,10 +26,14 @@ public class RekeningApplicatie
 		    extra = "";
 			switch(dto.soort())
 			{
-				case 'S': soort = "Spaarrekening";
-						  extra = "met aangroeiIntrest van %.2f%n".formatted(dto.aangroeiIntrest());
-				case 'Z': soort = "Zichtrekening";
-						  extra = "met maxKrediet van %.2f%n".formatted(dto.maxKredietOnderNul());
+				case 'S' -> {
+					soort = "Spaarrekening";
+				  	extra = "met aangroeiIntrest van %.2f%n".formatted(dto.aangroeiIntrest());
+				}
+				case 'Z' -> {
+					soort = "Zichtrekening";
+				  	extra = "met maxKrediet van %.2f%n".formatted(dto.maxKredietOnderNul());
+				}
 			}
 			System.out.printf("%S %d op naam van %s heeft saldo van %.2f %s",
 					soort, dto.rekeningnummer(), dto.houder(), dto.saldo(), extra);
